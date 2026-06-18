@@ -111,7 +111,13 @@ exports.getProjectHistory = async (req, res) => {
 
 exports.getAnalysisResult = async (req, res) => {
     try {
-        const result = await AnalysisResult.findById(req.params.id).populate('project');
+        let result = await AnalysisResult.findById(req.params.id).populate('project');
+        
+        // If not found by AnalysisResult ID, try finding by Project ID
+        if (!result) {
+            result = await AnalysisResult.findOne({ project: req.params.id }).sort('-createdAt').populate('project');
+        }
+
         if (!result) return res.status(404).json({ success: false, error: 'Result not found' });
         
         // Ensure user owns project

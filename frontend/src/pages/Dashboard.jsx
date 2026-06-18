@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import api from '../services/api';
-import { Search, Loader2, Github, Shield, BarChart2 } from 'lucide-react';
+import { Search, Loader2, GitBranch, Shield, BarChart2 } from 'lucide-react';
 
 export default function Dashboard() {
   const [repoUrl, setRepoUrl] = useState('');
@@ -43,7 +43,7 @@ export default function Dashboard() {
         <form onSubmit={handleAnalyze} className="flex gap-4">
           <div className="relative flex-1">
             <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-              <Github className="h-5 w-5 text-slate-400" />
+              <GitBranch className="h-5 w-5 text-slate-400" />
             </div>
             <input
               type="url"
@@ -86,7 +86,7 @@ export default function Dashboard() {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {projects?.map((project) => (
-              <div key={project._id} className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 hover:shadow-md transition-shadow group cursor-pointer" onClick={() => navigate(`/analysis/project/${project._id}`)}>
+              <div key={project._id} className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 hover:shadow-md transition-shadow group cursor-pointer" onClick={() => navigate(`/analysis/${project._id}`)}>
                 <div className="flex items-start justify-between mb-4">
                   <div>
                     <h3 className="font-bold text-lg text-slate-900 truncate group-hover:text-blue-600 transition-colors">
@@ -96,7 +96,7 @@ export default function Dashboard() {
                       {project.description || 'No description provided'}
                     </p>
                   </div>
-                  <Github className="h-6 w-6 text-slate-400 group-hover:text-blue-500 transition-colors" />
+                  <GitBranch className="h-6 w-6 text-slate-400 group-hover:text-blue-500 transition-colors" />
                 </div>
                 
                 <div className="flex items-center gap-4 text-sm text-slate-600 border-t border-slate-100 pt-4 mt-4">

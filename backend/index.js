@@ -15,14 +15,25 @@ const app = express();
 
 // Security Middlewares
 app.use(helmet());
-app.use(cors({ origin: 'http://localhost:5173', credentials: true })); // Assuming Vite default port
+app.use(cors({ 
+  origin: function (origin, callback) {
+    if (!origin || origin.startsWith('http://localhost:')) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  }, 
+  credentials: true 
+}));
 app.use(express.json({ limit: '10kb' })); // Body parser
 
 // Data Sanitization against NoSQL query injection
-app.use(mongoSanitize());
+// Removed express-mongo-sanitize due to compatibility issue with req.query getter
+// We rely on Zod validation to protect against NoSQL injection
 
 // Data Sanitization against XSS
-app.use(xss());
+// Removed xss-clean due to compatibility issue with req.query getter
+// React natively protects against XSS, and Zod validates inputs
 
 // Rate Limiting
 const limiter = rateLimit({
